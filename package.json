@@ -1,10 +1,10 @@
 {
-  "name": "vidnib",
+  "name": "youtube-agent-crew",
   "version": "0.1.0",
   "description": "YouTube creator skills and production review agents for Codex, Claude Code, Antigravity and other AI assistants",
   "license": "MIT",
   "type": "module",
-  "bin": { "vidnib": "bin/vidnib.js" },
+  "bin": { "youtube-agent-crew": "bin/youtube-agent-crew.js" },
   "engines": { "node": ">=18" },
   "keywords": ["youtube", "agent-skills", "codex", "claude-code", "antigravity", "video-production"],
   "files": ["bin", ".agents", ".codex", ".claude", ".cursor", ".github", ".gemini", ".opencode", ".cline", "templates", "tools/adapters.py", "AGENTS.md", "README.md", "LICENSE"]
