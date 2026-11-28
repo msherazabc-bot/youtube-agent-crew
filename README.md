@@ -8,24 +8,18 @@ A YouTube production toolkit for AI coding assistants, from the first spoken lin
 
 Use Node.js 18 or newer for the VidNib installer. Choose the full kit for named subagents and Python helpers. Choose the skills installer to add workflows to an existing project.
 
-**Install now:** download the release file `vidnib-0.1.0.tgz`. From the folder containing that file, run:
+**Full toolkit.** With Node.js 18+ and Git installed, run this from the parent directory of your new project:
 
 ```sh
-npx --yes --package=./vidnib-0.1.0.tgz vidnib init my-video-project
+npx --yes github:msherazabc-bot/VidNib init my-video-project
 ```
 
-Open the newly created `my-video-project` folder. The installer writes into a new directory and exits if that path already exists. Alternatively, extract the source ZIP and open its vidnib folder directly.
+Open the newly created `my-video-project` folder in your assistant. Choose a different folder name if that path already exists.
 
-**From GitHub after publication:** replace `OWNER` with the publishing account. The GitHub installer requires Git. The full kit includes the client-specific files.
-
-```sh
-npx --yes github:OWNER/vidnib init my-video-project
-```
-
-**Skills only:** run the following in an existing project after publication. Select the skills and assistant in the installer's prompts. The URL targets the canonical skill catalog on the main branch. To use a local extraction today, replace the URL with the absolute path to its `.agents/skills` directory.
+**Skills only.** Run this inside an existing project, then select your assistant and the skills to install:
 
 ```sh
-npx skills add https://github.com/OWNER/vidnib/tree/main/.agents/skills
+npx skills add https://github.com/msherazabc-bot/VidNib/tree/main/.agents/skills
 ```
 
 This follows the [open-source skills CLI](https://github.com/vercel-labs/skills). The three production roles are available as individual skills with this method. Use the full kit for native named subagents.
