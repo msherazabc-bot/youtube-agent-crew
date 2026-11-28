@@ -5,6 +5,8 @@ A YouTube production toolkit for AI coding assistants, from the first spoken lin
 Extract or clone the whole repository and open the extracted frameweave-studio folder in your assistant. Keep all hidden directories. Start a fresh chat rooted in that folder so project discovery can find the definitions. Python 3 runs the six bundled helpers using only the standard library. The delivery verifier needs FFmpeg and ffprobe for media checks.
 Optionally copy templates/voice.md to voice.md in the root and fill in your channel preferences. Keep private production inputs in work/, which Git ignores.
 
+In Codex, open the repository itself as a trusted project. If Codex reports that project-local configuration is disabled, the three custom agent names may be unavailable. Check the project trust setting and start a new chat after enabling project configuration.
+
 ## Choose your assistant
 
 The eleven editorial skills and three production roles share their instructions across tools. Native agent names use hyphens outside Codex, for example `cue-editor`. Every role is also available as a skill, for example `fw-cue-editor`.
