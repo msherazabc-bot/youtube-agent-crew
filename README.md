@@ -4,9 +4,9 @@
 
 A YouTube production toolkit for AI coding assistants, from the first spoken line to the checked delivery. Eleven project skills cover writing, packaging and analytics. Three specialist agents review the recording, story frames and release files.
 
-## Install with npx
+## Install in your terminal
 
-Use Node.js 18 or newer for the YouTube Agent Crew installer. Choose the full kit for named subagents and Python helpers. Choose the skills installer to add workflows to an existing project.
+Open PowerShell, Terminal, or your editor’s terminal and choose one of the two commands below. Copy the line starting with `npx` exactly as shown. Choose the full kit for named subagents and Python helpers. Choose the skills installer to add workflows to an existing project.
 
 **Full toolkit.** With Node.js 18+ and Git installed, run this from the parent directory of your new project:
 
@@ -24,8 +24,21 @@ npx skills add https://github.com/msherazabc-bot/youtube-agent-crew/tree/main/.a
 
 This follows the [open-source skills CLI](https://github.com/vercel-labs/skills). The three production roles are available as individual skills with this method. Use the full kit for native named subagents.
 
-## Open the project
-Extract or clone the whole repository and open the extracted youtube-agent-crew folder in your assistant. Keep all hidden directories. Start a fresh chat rooted in that folder so project discovery can find the definitions. Python 3 runs the six bundled helpers using only the standard library. The delivery verifier needs FFmpeg and ffprobe for media checks.
+## Run a skill in chat
+
+After installation, open the project folder in your assistant and start a fresh chat. To try the same title and thumbnail skill in each assistant, enter the example for your chat box.
+
+| Where to type | What to enter |
+| --- | --- |
+| Codex chat | `$ytcrew-package Give me two title and thumbnail ideas for a story about a frog who takes the drummer's seat.` |
+| Claude Code chat | `/ytcrew-package Give me two title and thumbnail ideas for a story about a frog who takes the drummer's seat.` |
+| Antigravity chat | `/ytcrew-package Give me two title and thumbnail ideas for a story about a frog who takes the drummer's seat.` |
+
+In Codex, the dollar sign (`$`) selects a skill. In Claude Code and Antigravity, use a forward slash (`/`). Keep the prefix directly against the skill name.
+
+## Project setup notes
+
+If you downloaded the source ZIP, extract it and open the folder containing this README. Keep the hidden directories. Python 3 runs the six bundled helpers using only the standard library. The delivery verifier needs FFmpeg and ffprobe for media checks.
 Optionally copy templates/voice.md to voice.md in the root and fill in your channel preferences. Keep private production inputs in work/, which Git ignores.
 
 In Codex, open the repository itself as a trusted project. If Codex reports that project-local configuration is disabled, the three custom agent names may be unavailable. Check the project trust setting and start a new chat after enabling project configuration.
@@ -53,7 +66,7 @@ Open the project root containing this README. For a quick check, try: “Use ytc
 | Client | Setup and discovery check |
 | --- | --- |
 | Codex | Add the project folder in Codex, allow its project configuration and start a fresh chat. Type `$ytcrew-package` in the skill picker. For an agent test, ask it to delegate to `cue_editor`. |
-| Claude Code | Run `claude` from the root. Type `/ytcrew-package` for the skill. Use `/agents` to inspect the three project roles. |
+| Claude Code | Run `claude` in a terminal from the project root. Once Claude Code opens, type `/ytcrew-package` in its chat. Use `/agents` to inspect the three project roles. |
 | Antigravity | Open the folder as a workspace. Look under Customizations → Skills for `ytcrew-package`. Ask Antigravity to delegate to `cue-editor`. In its CLI, use `/skills reload` after installing. |
 | Cursor | Use Open Folder, start Agent chat and request `ytcrew-package`. Ask for the `continuity-reviewer` subagent to review two frames. |
 | GitHub Copilot | Open the folder in VS Code with Copilot enabled. Open Chat, select `cue-editor` in the agent picker, and supply a transcript. Use Agent chat to request `ytcrew-package`. |
@@ -66,14 +79,18 @@ For another assistant that can read repository files, give it this prompt: “Re
 
 ### Maintaining the adapters
 
-Edit editorial workflows in `.agents/skills/` and production roles in `.codex/agents/`. Run `python tools/adapters.py --skills-for claude copilot gemini cline` to refresh the shipped adapters. The adapter builder requires Python 3.11 or newer. Add `--check` to detect missing or stale definitions without editing files.
+Edit editorial workflows in `.agents/skills/` and production roles in `.codex/agents/`. In a terminal at the project root, run `python tools/adapters.py --skills-for claude copilot gemini cline` to refresh the shipped adapters. The adapter builder requires Python 3.11 or newer. Add `--check` to detect missing or stale definitions without editing files.
 
-## Try it
+## Example prompts for Codex chat
+
 > Use $ytcrew-package for a picture story about a frog who takes the drummer's seat. Give me two title and thumbnail pairs. The thumbnail has room for one character and a drum.
 
 > Ask cue_editor to compare work/narration.srt with work/storyboard.md. Keep the final thinking pause and flag any reveal that comes early.
 
 ## Skills
+
+The table uses Codex chat syntax. In Claude Code or Antigravity chat, replace the leading `$` with `/`.
+
 | Task | Codex skill |
 | --- | --- |
 | Draft spoken scripts and openings | `$ytcrew-script` |
